@@ -9,11 +9,18 @@
 </header>
 
 <section class="fv">
-  <div class="txt fi"><p class="sub">アニメ業界の採用と定着を支える</p><h1>アスノススメ</h1></div>
-  <div class="mark fi"><img src="img/logo.png" alt="アスノススメ ロゴ"></div>
+  <div class="fv-deco"><span></span><span></span><span></span></div>
+  <div class="txt">
+    <p class="sub fi">アニメ業界の採用と定着を支える</p>
+    <h1 class="fi"><img src="img/logo.png" alt="アスノススメ"></h1>
+    <p class="copy fi">人と企業のアシタを、<br>今日より一歩すすめる。</p>
+    <div class="fv-btns fi"><a class="btn-main" href="contact/index.html">お問い合わせ →</a><a class="btn-line" href="company/index.html">サービスを見る</a></div>
+  </div>
+  <div class="mark fi"><img src="img/chara.png" alt="アスノススメのキャラクター"></div>
+  <a class="scroll" href="#about">SCROLL</a>
 </section>
 
-<section class="band">
+<section class="band" id="about">
   <div class="inner">
     <div class="sec-title fi"><span class="en">ABOUT</span><p class="h">アニメ業界の入り口を広げ、<br>人が育ち続ける現場をつくる。</p></div>
     <div class="about-row fi">
@@ -81,7 +88,20 @@
     </div>
   </div>
 </section>
-<footer>© 2026 株式会社アスノススメ</footer>
+<footer class="ft">
+  <div class="inner ft-in">
+    <div class="ft-co">
+      <a href="index.html"><img src="img/logo.png" alt="株式会社アスノススメ"></a>
+      <p><b>株式会社アスノススメ</b><br>〒188-0011 東京都西東京市田無町7-19-3<br>プラザハウス海老沢2F</p>
+    </div>
+    <nav class="ft-nav">
+      <div><a href="index.html">TOP</a><a href="company/index.html">会社概要</a><a href="company/index.html#service">サービス</a></div>
+      <div><a href="works/index.html">実績一覧</a><a href="contact/index.html">お問い合わせ</a></div>
+    </nav>
+    <img class="ft-chara" src="img/chara.png" alt="">
+  </div>
+  <p class="copy">© 2026 株式会社アスノススメ</p>
+</footer>
 <script>
 const visited=["島根","東京"];
 document.querySelectorAll(".jmap .pf").forEach(p=>p.classList.toggle("v",visited.includes(p.dataset.n)));
