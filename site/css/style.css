@@ -228,3 +228,30 @@ a{color:inherit}
 .fv>*,.about-row>*,.cards>*,.feature>*,.works-box>*,.contact-band .row>*,.mission .grid>*,.message .grid>*,.company .grid>*,.svc>*{min-width:0}
 html,body{overflow-x:hidden}
 @media (max-width:900px){ .works-box .txt{padding:24px 20px} .stat{flex-direction:column} .company th{width:90px} }
+
+/* hamburger (smartphone) */
+.hb{display:none}
+.spnav{display:none}
+@media (max-width:900px){
+  .hb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:64px;height:64px;border:0;background:#fff;cursor:pointer;padding:0}
+  .hb span{display:block;width:26px;height:2px;background:var(--main);border-radius:2px;transition:transform .3s,opacity .3s}
+  .hb.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hb.open span:nth-child(2){opacity:0}
+  .hb.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .spnav{display:block;position:fixed;top:64px;left:0;right:0;bottom:0;z-index:49;background:var(--main);color:#fff;overflow:auto;padding:16px 24px 40px;animation:spIn .3s ease}
+  .spnav[hidden]{display:none}
+  .spnav ul{list-style:none;margin:0;padding:0}
+  .spnav li{border-bottom:1px solid rgba(255,255,255,.18)}
+  .spnav li a{display:flex;align-items:baseline;gap:14px;padding:20px 4px;color:#fff;text-decoration:none;font-size:15px;font-weight:700}
+  .spnav li a .en{font-size:22px;letter-spacing:.06em;min-width:120px;color:rgba(255,255,255,.9)}
+  .spnav li a::after{content:"›";margin-left:auto;font-size:20px;opacity:.7}
+  .sp-btns{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+  .sp-btns a{display:block;text-align:center;padding:16px;border:1px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .sp-btns a:first-child{background:#fff;color:var(--main)}
+  body.sp-open{overflow:hidden}
+}
+@keyframes spIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* WORKS background photo */
+.band.works-bg{background:linear-gradient(135deg,rgba(42,47,166,.62) 0%,rgba(29,32,136,.55) 45%,rgba(20,23,102,.80) 100%),url(../img/works_bg.jpg) center/cover no-repeat}
+@media (min-width:901px){.band.works-bg{background-attachment:fixed}}
