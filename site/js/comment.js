@@ -6,7 +6,8 @@
 (() => {
   const API = window.ASU_COMMENT_API || "";
   const LS = "asu_comments_v1", SSMODE = "asu_comment_mode";
-  const SEL = "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,label,blockquote,.btn-main,.btn-line,.btn,a,span.en,.ja,.num";
+  const SEL = "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,label,blockquote,.btn-main,.btn-line,.btn,a,span.en,.ja,.num,img,svg.jmap,.phead,.contact-band,.works-bg";
+  const BG = ".phead,.contact-band,.works-bg";
   const page = location.pathname.replace(/index\.html$/, "");
   let list = load(), on = false, pop = null, panel = null;
 
@@ -34,7 +35,20 @@
     z.onclick = () => z.remove(); document.body.appendChild(z);
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const snip = el => (el.innerText || el.getAttribute("alt") || el.querySelector("img")?.alt || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const fname = u => { try { return decodeURIComponent(new URL(u, location.href).pathname.split("/").pop()); } catch (_) { return ""; } };
+  /* 画像（写真・背景）をクリックしたときは、その画像の場所を覚えておく */
+  const imgSrc = el => el.tagName === "IMG" ? el.currentSrc || el.src
+    : el.matches(BG) ? (getComputedStyle(el).backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1] || "" : "";
+  const snip = el => {
+    if (el.tagName === "IMG") {
+      const box = el.closest("li,article,.card,figure,div"), hd = box && box.querySelector("h2,h3,h4,h5");
+      return "画像：" + (el.alt || (hd ? hd.innerText.trim() + " の写真" : fname(el.src)));
+    }
+    if (el.matches("svg.jmap")) return "日本地図";
+    if (el.matches(BG)) { const t = el.querySelector(".en"); return "背景画像：" + (t ? t.innerText.trim() + " の背景" : fname(imgSrc(el))); }
+    return (el.innerText || el.getAttribute("alt") || el.querySelector("img")?.alt || "").replace(/\s+/g, " ").trim().slice(0, 60);
+  };
+  const quote = (text, src) => `${src ? `<img class="tg" src="${esc(src)}" alt="">` : ""}${esc(text)}`;
   const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`; };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -80,7 +94,7 @@
   @keyframes asuflash{0%,60%{box-shadow:0 0 0 6px rgba(232,89,12,.55)}100%{box-shadow:0 0 0 0 rgba(232,89,12,0)}}
   .asu-c-pop,.asu-c-panel{font:14px/1.6 "Noto Sans JP",sans-serif;color:#222;text-align:left;letter-spacing:0}
   .asu-c-pop{position:fixed;z-index:9999;width:min(360px,calc(100vw - 24px));background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:14px;max-height:calc(100vh - 16px);overflow:auto}
-  .asu-c-pop .q{font-size:12px;color:#555;background:#f3f4fa;border-left:3px solid #1D2088;padding:6px 8px;margin-bottom:10px;max-height:64px;overflow:hidden}
+  .asu-c-pop .q{font-size:12px;color:#555;background:#f3f4fa;border-left:3px solid #1D2088;padding:6px 8px;margin-bottom:10px;max-height:190px;overflow:hidden}
   .asu-c-item{border-bottom:1px solid #eee;padding:8px 0}
   .asu-c-item .meta{font-size:11px;color:#888;display:flex;gap:8px;align-items:center}
   .asu-c-item .meta b{color:#1D2088}
@@ -102,6 +116,8 @@
   .asu-c-panel h4{margin:16px 0 4px;font-size:12px;color:#1D2088;border-bottom:2px solid #e9eaf7;padding-bottom:4px}
   .asu-c-panel .q{font-size:12px;color:#555;cursor:pointer;text-decoration:underline dotted}
   .asu-c-panel .empty{color:#888;padding:24px 0;text-align:center}
+  .asu-c-pop .q img.tg{display:block;max-width:100%;max-height:120px;border-radius:4px;margin-bottom:6px}
+  body.asu-c-on img[data-asu-hit],body.asu-c-on svg[data-asu-hit]{outline-width:3px}
   .asu-c-imgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .asu-c-ui .th{position:relative;display:inline-block}
   .asu-c-ui .th img{width:72px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #dde;cursor:zoom-in;display:block}
@@ -121,7 +137,7 @@
   bar.innerHTML = `<button class="list" type="button">一覧<span class="n">0</span></button><button class="main" type="button">💬 コメントする</button>`;
   document.body.appendChild(bar);
   const hint = document.createElement("div");
-  hint.className = "asu-c-hint asu-c-ui"; hint.textContent = "コメントしたい文字をクリックしてください"; hint.hidden = true;
+  hint.className = "asu-c-hint asu-c-ui"; hint.textContent = "コメントしたい文字や画像をクリックしてください"; hint.hidden = true;
   document.body.appendChild(hint);
   bar.querySelector(".main").onclick = () => mode(!on);
   bar.querySelector(".list").onclick = () => panel ? closePanel() : openPanel();
@@ -173,7 +189,7 @@
     const ed = items.find(c => c.id === editId);
     let draft = ed ? [...(ed.imgs || [])] : [];
     pop = document.createElement("div"); pop.className = "asu-c-pop asu-c-ui";
-    pop.innerHTML = `<div class="q">${esc(snip(el) || "（画像・空欄）")}</div>
+    pop.innerHTML = `<div class="q">${quote(snip(el) || "（空欄）", imgSrc(el))}</div>
       ${items.map(c => `<div class="asu-c-item"><div class="meta"><span>${fmt(c.updated || c.time)}</span>
         <span class="acts"><button class="s" data-ed="${c.id}" type="button">編集</button><button class="s d" data-del="${c.id}" type="button">削除</button></span></div>
         <div class="body">${esc(c.body)}</div>${c.imgs && c.imgs.length ? `<div class="asu-c-imgs">${thumbs(c.imgs)}</div>` : ""}</div>`).join("")}
@@ -212,7 +228,7 @@
       let c;
       if (ed) { const old = { body: ed.body, imgs: ed.imgs, updated: ed.updated }; Object.assign(ed, { body, imgs: draft, updated: Date.now() }); c = ed;
         if (!save()) { Object.assign(ed, old); return; } push("update", c); }
-      else { c = { id: uid(), page, view: location.hash, key, snippet: snip(el), body, imgs: draft, time: Date.now(), updated: 0 }; list.push(c);
+      else { c = { id: uid(), page, view: location.hash, key, snippet: snip(el), src: imgSrc(el) ? fname(imgSrc(el)) : "", body, imgs: draft, time: Date.now(), updated: 0 }; list.push(c);
         if (!save()) { list.pop(); return; } push("add", c); }
       toast("保存しました"); openPop(el);
     };
@@ -256,9 +272,9 @@
   }
   function renderPanel() {
     const ls = panel.querySelector(".ls"), g = groups();
-    if (!list.length) { ls.innerHTML = `<p class="empty">まだコメントはありません。<br>「💬 コメントする」を押して、文字をクリックしてください。</p>`; return; }
+    if (!list.length) { ls.innerHTML = `<p class="empty">まだコメントはありません。<br>「💬 コメントする」を押して、文字や画像をクリックしてください。</p>`; return; }
     ls.innerHTML = Object.keys(g).map(p => `<h4>${esc(p)}（${g[p].length}件）</h4>` + g[p].map(c => `
-      <div class="asu-c-item"><div class="q" data-go="${c.id}">「${esc(c.snippet || "（画像・空欄）")}」</div>
+      <div class="asu-c-item"><div class="q" data-go="${c.id}">「${esc(c.snippet || "（空欄）")}」</div>
       <div class="meta"><span>${fmt(c.updated || c.time)}</span>
       <span class="acts"><button class="s" data-ed="${c.id}" type="button">編集</button><button class="s d" data-del="${c.id}" type="button">削除</button></span></div>
       <div class="body">${esc(c.body)}</div>${c.imgs && c.imgs.length ? `<div class="asu-c-imgs">${thumbs(c.imgs)}</div>` : ""}</div>`).join("")).join("");
