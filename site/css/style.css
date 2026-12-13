@@ -135,7 +135,7 @@ a{color:inherit}
 /* page head */
 .phead{position:relative;height:300px;display:flex;align-items:center;color:#fff;background:#333 center/cover no-repeat}
 .phead::before{content:"";position:absolute;inset:0;background:rgba(15,17,60,.55)}
-.phead .t{position:relative;padding-left:4vw}
+.phead .t{position:relative;padding-left:4vw;margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .phead small{display:block;font-size:14px;font-weight:700;margin-left:80px}
 .phead .en{font-size:clamp(48px,6vw,72px);display:block}
 
@@ -169,7 +169,7 @@ a{color:inherit}
 /* MESSAGE */
 .message{background:linear-gradient(180deg,#fff,var(--tint) 60%,#fff);padding:100px 0}
 .message .grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:60px;align-items:center}
-.message .ill{background:#fff;padding:24px}
+.message .ill{border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.18)}.message .ill img{display:block;width:100%;height:auto}
 .message p{font-size:13.5px;margin:0 0 16px}
 .message .sign{text-align:right;margin-top:24px}
 
