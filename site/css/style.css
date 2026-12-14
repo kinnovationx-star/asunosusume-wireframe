@@ -97,7 +97,7 @@ a{color:inherit}
 .works-box{display:grid;grid-template-columns:1fr 1fr;background:var(--main-l);align-items:stretch}
 .works-box .mapwrap{background:#fff;padding:20px}
 .works-box .txt{padding:36px 40px;font-size:13.5px}
-.works-box h4{font-size:16px;margin:18px 0 6px}
+.works-box h3{font-size:16px;margin:18px 0 6px}
 .works-box ul{margin:0;padding-left:1.2em}
 .stat{display:flex;gap:16px;margin-bottom:12px}
 .stat div{border:1px solid rgba(255,255,255,.5);padding:10px 16px;text-align:center;flex:1;line-height:1.5}
@@ -145,7 +145,7 @@ a{color:inherit}
 .mission .en{color:var(--tint2);font-size:clamp(44px,5vw,64px);text-align:center;margin:20px 0 40px}
 .mission .logo-big{padding:20px}
 .mission .pic img{aspect-ratio:16/8;object-fit:cover;width:100%}
-.mission h3{color:var(--main);font-size:17px;margin:28px 0 16px}
+.mission h2{color:var(--main);font-size:17px;margin:28px 0 16px}
 .mission p{font-size:13.5px;margin:0 0 14px}
 
 /* SERVICE */
@@ -177,7 +177,7 @@ a{color:inherit}
 .company{padding:80px 0 100px}
 .company .en{color:var(--tint2);font-size:clamp(44px,5vw,64px)}
 .company .grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:60px;align-items:start}
-.company h3{color:var(--main);text-align:center;font-size:16px;margin:4px 0 14px}
+.company h2{color:var(--main);text-align:center;font-size:16px;margin:4px 0 14px}
 .company iframe{width:100%;height:240px;border:0}
 .company .addr{text-align:center;font-size:12.5px;margin-top:8px}
 .company table{width:100%;border-collapse:collapse;font-size:13.5px}
